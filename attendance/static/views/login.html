@@ -1,0 +1,32 @@
+
+
+
+
+
+
+
+<div class="container mt-5" ng-controller="loginController">
+  <div class="row justify-content-center">
+    <div class="col-md-4">
+      <div class="card shadow">
+        <div class="card-header bg-primary text-white text-center">
+          <h4>Employee Login</h4>
+        </div>
+        <div class="card-body">
+          <form ng-submit="login()">
+            <input type="text" class="form-control mb-3" placeholder="Employee ID" ng-model="empId" required>
+            <input type="password" class="form-control mb-3" placeholder="Password" ng-model="password" required>
+            <button class="btn btn-primary w-100" type="submit">Login</button>
+            <p class="text-danger mt-2 text-center" ng-if="error">{{ error }}</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+

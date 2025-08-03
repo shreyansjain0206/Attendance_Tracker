@@ -1,0 +1,16 @@
+<body class="bg-light" ng-controller="adminController">
+
+  <div class="container mt-5">
+    <div class="text-center mb-4">
+      <h3 class="admin-title">📋 All Employee Attendance Records</h3>
+      <p class="text-muted">Track login, logout, break, and resumed times of each employee</p>
+    </div>
+
+    <p class="text-danger text-center" ng-if="error">{{ error }}</p>
+
+    <div id="attendanceGrid"></div>
+  </div>
+
+  <!-- AngularJS Controller -->
+  <script src="static/js/adminController.js"></script>
+</body>

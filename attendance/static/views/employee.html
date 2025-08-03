@@ -1,0 +1,169 @@
+<!-- 
+
+<div class="container mt-5" ng-controller="employeeController">
+  <div class="card shadow">
+    <div class="card-header bg-primary text-white text-center">
+      <h4>Mark Your Attendance</h4>
+    </div>
+    <div class="card-body">
+      <form ng-submit="submitAttendance()">
+        <!-- <input type="text" class="form-control mb-3" ng-model="empId" placeholder="Employee ID" readonly>
+        <input type="text" class="form-control mb-3" ng-model="empName" placeholder="Employee Name" readonly>
+        
+        <!-- Using ng-value instead of ng-model to avoid date object error --
+        <input type="date" class="form-control mb-3" ng-value="date" readonly> --
+        <employee-info emp-id="empId" emp-name="empName" date="date"></employee-info>
+
+
+        <div class="row mb-3">
+          <div class="col-8">
+            <input type="time" class="form-control" ng-value="loginTime" readonly>
+          </div>
+          <div class="col-4">
+            <button type="button" class="btn btn-primary w-100" ng-click="markLogin()">Mark Login</button>
+          </div>
+        </div>
+        
+
+
+
+
+
+        <!-- Break/Resume Section --
+        <div class="row mb-3">
+          <div class="col-8">
+            <input type="time" class="form-control" ng-value="breakTime" readonly>
+          </div>
+          <div class="col-4">
+            <button type="button" class="btn btn-secondary w-100" ng-click="markBreak()">Mark Break</button>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <div class="col-8">
+            <input type="time" class="form-control" ng-value="resumedTime" readonly>
+          </div>
+          <div class="col-4">
+            <button type="button" class="btn btn-info w-100" ng-click="markResumed()">Mark Resumed</button>
+          </div>
+        </div>
+
+
+        <div class="row mb-3">
+          <div class="col-8">
+            <input type="time" class="form-control" ng-value="logoutTime" readonly>
+          </div>
+          <div class="col-4">
+            <button type="button" class="btn btn-warning w-100" ng-click="markLogout()">Mark Logout</button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-success w-100">Submit Attendance</button>
+       
+      </form>
+
+      <p class="text-success text-center mt-3" ng-if="successMessage">{{ successMessage }}</p>
+      <!-- <a href="#/report" class="btn btn-outline-info w-100 mt-3">View Weekly Attendance Report</a> --
+      <a href="#!/report" class="btn btn-outline-info w-100 mt-3">View Weekly Attendance Report</a>
+      <!-- <script src="js/directives.js"></script> --
+
+
+    </div>
+  </div>
+</div> -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="container mt-4" ng-controller="employeeController">
+  <div class="card shadow-sm">
+    <div class="card-header bg-primary text-white text-center">
+      <h4 class="mb-0">Mark Your Attendance</h4>
+    </div>
+    <div class="card-body">
+      <form novalidate>
+
+        <!-- Employee Info -->
+        <employee-info emp-id="empId" emp-name="empName" date="date"></employee-info>
+
+        <!-- Login -->
+        <div class="row mb-3 align-items-center">
+          <div class="col-12 col-md-8 mb-2 mb-md-0">
+            <input type="time" class="form-control" ng-value="loginTime" readonly>
+          </div>
+          <div class="col-12 col-md-4">
+            <!-- <button type="button" class="btn btn-primary w-100" ng-click="markLogin()">Mark Login</button> -->
+            <button ng-click="markLogin()" class="btn btn-primary w-100" ng-disabled="loginTime">Mark Login</button>
+
+          </div>
+        </div>
+
+        <!-- Break -->
+        <div class="row mb-3 align-items-center">
+          <div class="col-12 col-md-8 mb-2 mb-md-0">
+            <input type="time" class="form-control" ng-value="breakTime" readonly>
+          </div>
+          <div class="col-12 col-md-4">
+            <!-- <button type="button" class="btn btn-secondary w-100" ng-click="markBreak()">Mark Break</button> -->
+            <button ng-click="markBreak()" class="btn btn-secondary w-100" ng-disabled="isBreakDisabled">Mark Break</button>
+             <!-- <button ng-click="markBreak()" ng-disabled="isBreakDisabled">Mark Break</button>-->
+
+          </div>
+        </div>
+
+        <!-- Resumed -->
+        <div class="row mb-3 align-items-center">
+          <div class="col-12 col-md-8 mb-2 mb-md-0">
+            <input type="time" class="form-control" ng-value="resumedTime" readonly>
+          </div>
+          <div class="col-12 col-md-4">
+            <!-- <button type="button" class="btn btn-info w-100" ng-click="markResumed()">Mark Resumed </button> -->
+            <button ng-click="markResumed()"  class="btn btn-info w-100" ng-disabled="isResumeDisabled">Mark Resume</button>
+              <!--<button ng-click="markResumed()" ng-disabled="isResumeDisabled">Mark Resume</button>-->
+
+          </div>
+        </div>
+
+        <!-- Logout -->
+        <div class="row mb-3 align-items-center">
+          <div class="col-12 col-md-8 mb-2 mb-md-0">
+            <input type="time" class="form-control" ng-value="logoutTime" readonly>
+          </div>
+          <div class="col-12 col-md-4">
+            <!-- <button type="button" class="btn btn-warning w-100" ng-click="markLogout()">Mark Logout</button> -->
+            <button ng-click="markLogout()" class="btn btn-warning w-100" ng-disabled="logoutTime">Mark Logout</button>
+
+          </div>
+        </div>
+
+        <!-- Optional Submit Button (You can remove if auto-saving) -->
+<!--         
+        <button ng-click="submitAttendance()" class="btn btn-success w-100">Submit Attendance</button>
+         -->
+       <!-- <button class="btn btn-success w-100 mt-3" ng-click="submitAttendance()" ng-disabled="attendanceSubmitted">
+        Submit Attendance
+        </button>-->
+
+
+        <!-- Success Message -->
+        <p class="text-success text-center mt-3" ng-if="successMessage">{{ successMessage }}</p>
+
+        <!-- Link to Weekly Report -->
+        <a href="#!/report" class="btn btn-outline-info w-100 mt-3">View Weekly Attendance Report</a>
+
+      </form>
+    </div>
+  </div>
+</div>

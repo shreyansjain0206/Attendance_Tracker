@@ -1,0 +1,66 @@
+
+
+
+
+
+
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" ng-app="attendanceApp">
+<head>
+  <meta charset="UTF-8">
+  <title>Attendance Tracker</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Bootstrap -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+  <!-- Handsontable -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/handsontable@12.4.0/dist/handsontable.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/handsontable@12.4.0/dist/handsontable.min.js"></script>
+
+  <!-- AngularJS & ngRoute -->
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular-route.js"></script>
+
+  <!-- jQuery, underscore, moment, highcharts -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/underscore.js/1.13.6/underscore-min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/moment@2.29.4/moment.min.js"></script>
+  <script src="https://code.highcharts.com/highcharts.js"></script>
+
+  <!-- App and Controllers -->
+  <script src="{% static 'js/app.js' %}"></script>
+  <script src="{% static 'js/controllers/loginController.js' %}"></script>
+  <script src="{% static 'js/controllers/employeeController.js' %}"></script>
+  <script src="{% static 'js/controllers/reportController.js' %}"></script>
+  <script src="{% static 'js/controllers/adminController.js' %}"></script>
+
+  <!-- Services -->
+  <script src="{% static 'js/services/loginService.js' %}"></script>
+  <script src="{% static 'js/services/attendanceService.js' %}"></script>
+  <script src="{% static 'js/services/reportService.js' %}"></script>
+  <script src="{% static 'js/services/employeeService.js' %}"></script>
+
+  <!-- Custom Directives -->
+  <script src="{% static 'js/directives.js' %}"></script>
+
+  <!-- Config -->
+  <script src="{% static 'js/config.js' %}"></script>
+
+</head>
+<body class="bg-light">
+  <div ng-view></div> <!-- Angular will inject routed views here -->
+</body>
+</html>
+
+
+
+
+
+
+
+
+
